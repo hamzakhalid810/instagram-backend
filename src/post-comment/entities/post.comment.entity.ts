@@ -1,7 +1,7 @@
 import { PostEntity } from 'src/post/entities/post.entity';
 import { UserEntity } from 'src/user/entities/user.entity';
 import {
-    Column,
+  Column,
   CreateDateColumn,
   DeleteDateColumn,
   Entity,
@@ -15,10 +15,13 @@ export class PostCommentEntity {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ type: 'text' })
+  @Column({ type: 'text', nullable: false })
   content: string;
 
-  @ManyToOne(() => PostEntity, (post) => post.comments, { onDelete: 'CASCADE' })
+  @ManyToOne(() => PostEntity, (post) => post.comments, {
+    onDelete: 'CASCADE',
+    eager: true,
+  })
   post: PostEntity;
 
   @ManyToOne(() => UserEntity, (user) => user.comments, { onDelete: 'CASCADE' })

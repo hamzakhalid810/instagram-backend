@@ -6,7 +6,7 @@ export class PostMediaEntity {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ type: 'varchar' })
+  @Column({ type: 'varchar', length: '255', nullable: false })
   mediaUrl: string;
 
   @ManyToOne(() => PostEntity, (post) => post.media, { onDelete: 'CASCADE' })

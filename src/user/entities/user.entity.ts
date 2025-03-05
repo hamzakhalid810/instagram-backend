@@ -22,10 +22,16 @@ export class UserEntity {
   @Column({ type: 'varchar', unique: true, length: 100 })
   email: string;
 
+  @Column({ type: 'varchar', length: '255' })
+  firstName: string;
+
+  @Column({ type: 'varchar', length: '255', nullable: true })
+  lastName: string;
+
   @Column({ type: 'varchar', unique: true, length: 50 })
   username: string;
 
-  @Column({ type: 'varchar', unique: true, length: 15 })
+  @Column({ type: 'varchar', unique: true, length: 15, nullable: true })
   mobileNumber: string;
 
   @Column({ type: 'enum', enum: AccountType, default: AccountType.PUBLIC })
